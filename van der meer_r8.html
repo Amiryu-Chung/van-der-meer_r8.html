@@ -1,0 +1,1354 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Van der Meer Armour Rock Size Platform</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --text:#e8eefc;
+      --muted:#9fb0d0;
+      --line:rgba(255,255,255,.10);
+
+      --panel: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02));
+
+      --hiDeep: rgba(61,220,151,.14);
+      --hiShallow: rgba(255,204,102,.14);
+
+      --bannerDeep: linear-gradient(135deg, rgba(61,220,151,.22), rgba(61,220,151,.06));
+      --bannerShallow: linear-gradient(135deg, rgba(255,204,102,.22), rgba(255,204,102,.06));
+
+      --softHL: rgba(255,255,255,.06);
+      --strongHL: rgba(61,220,151,.22);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", Arial;
+      background: radial-gradient(1000px 500px at 20% 0%, rgba(61,220,151,.10), transparent 60%),
+                  radial-gradient(900px 450px at 80% 10%, rgba(255,204,102,.10), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+    }
+    header{
+      padding:18px 18px 10px;
+      border-bottom:1px solid var(--line);
+    }
+    header h1{margin:0;font-size:18px}
+    header p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.4}
+
+    .wrap{
+      max-width:1380px;
+      margin:0 auto;
+      padding:16px;
+      display:grid;
+      grid-template-columns: 640px 1fr;
+      gap:14px;
+    }
+    .card{
+      background: var(--panel);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:14px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.35);
+    }
+    .card h2{
+      margin:0 0 10px;
+      font-size:14px;
+      color:#dbe7ff;
+    }
+    .muted{color:var(--muted); font-size:12px}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace}
+
+    .btnRow{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+    button{
+      cursor:pointer;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      font-weight:900;
+      font-size:13px;
+    }
+    button:hover{ border-color: rgba(255,255,255,.22); }
+    .btnPrimary{
+      border-color: rgba(61,220,151,.45);
+      background: rgba(61,220,151,.12);
+    }
+    .btnPrimary:hover{ border-color: rgba(61,220,151,.75); }
+
+    .btnTiny{
+      padding:7px 10px;
+      border-radius:10px;
+      font-size:12px;
+      font-weight:950;
+      line-height:1;
+      white-space:nowrap;
+    }
+    .btnTinyGold{
+      border-color: rgba(255,204,102,.55);
+      background: rgba(255,204,102,.14);
+    }
+    .btnTinyGold:hover{ border-color: rgba(255,204,102,.85); }
+    .btnTinyGreen{
+      border-color: rgba(61,220,151,.55);
+      background: rgba(61,220,151,.14);
+    }
+    .btnTinyGreen:hover{ border-color: rgba(61,220,151,.85); }
+
+    .inputRow{
+      display:grid;
+      grid-template-columns: 1fr 84px 1.1fr;
+      gap:10px;
+      align-items:start;
+      padding:12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.18);
+      min-width: 0;
+    }
+    .inputRow .desc{
+      font-size:12px;
+      color:#cfe0ff;
+      line-height:1.35;
+    }
+    .fullRow{ margin-top:10px; }
+
+    .symWrap{
+      display:flex;
+      justify-content:flex-end;
+      position:relative;
+      padding-top:1px;
+      min-width:0;
+    }
+    .sym{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:44px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      font-weight:950;
+      letter-spacing:.2px;
+      cursor: help;
+      user-select:none;
+      height: 34px;
+    }
+    .sym[data-tip]::after{
+      content: attr(data-tip);
+      position:absolute;
+      right:0;
+      top: calc(100% + 8px);
+      width: 420px;
+      padding:10px 10px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(10,14,28,.96);
+      color: var(--text);
+      font-size:12px;
+      line-height:1.45;
+      box-shadow: 0 10px 28px rgba(0,0,0,.45);
+      opacity:0;
+      transform: translateY(-6px);
+      pointer-events:none;
+      transition: .14s ease;
+      z-index: 10;
+      white-space: normal;
+    }
+    .sym[data-tip]:hover::after{ opacity:1; transform: translateY(0); }
+
+    input, select{
+      width:100%;
+      padding:10px 10px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.22);
+      color:var(--text);
+      outline:none;
+      font-size:13px;
+      height: 38px;
+      min-width: 0;
+    }
+    input::placeholder{ color: rgba(159,176,208,.90); }
+    input:focus, select:focus{
+      border-color: rgba(61,220,151,.55);
+      box-shadow: 0 0 0 3px rgba(61,220,151,.12);
+    }
+
+    .ro{
+      width:100%;
+      padding:10px 10px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      font-size:13px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      height: 38px;
+      min-width:0;
+    }
+    .ro .val{ font-weight:950; }
+    .ro .unit{ color: var(--muted); font-size:12px; }
+
+    /* ✅ N direct calc panel (독립 박스) */
+    .nCalcPanel{
+      margin-top:10px;
+      border:1px dashed rgba(255,255,255,.18);
+      background: rgba(0,0,0,.14);
+      border-radius:14px;
+      padding:14px;
+      display:none;
+      overflow:hidden;
+    }
+    .nCalcPanel.show{ display:block; }
+
+    .nCalcTitle{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:10px;
+    }
+    .nCalcTitle strong{ font-size:13px; }
+    .nCalcGrid{
+      display:grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(280px, 1fr);
+      gap:12px;
+      align-items:stretch;
+    }
+    .nCalcCard{
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.18);
+      border-radius:14px;
+      padding:14px;
+      min-width:0;
+      overflow:hidden;
+    }
+    .nCalcCardHead{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:10px;
+      min-width:0;
+    }
+    .nCalcCardHead .t{
+      font-size:13px;
+      color:#cfe0ff;
+      line-height:1.25;
+      min-width:0;
+    }
+    .nCalcCardHead .sym{
+      min-width:56px;
+      height:36px;
+    }
+    .nCalcActions{
+      margin-top:12px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .nCalcMsg{
+      font-size:12px;
+      color: var(--muted);
+      line-height:1.4;
+      word-break:break-word;
+    }
+
+    .depthBanner{
+      margin-top:12px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      padding:14px;
+      background: rgba(0,0,0,.14);
+      display:none;
+    }
+    .depthBanner.show{ display:block; }
+    .depthBanner.deep{ background: var(--bannerDeep); border-color: rgba(61,220,151,.45); }
+    .depthBanner.shallow{ background: var(--bannerShallow); border-color: rgba(255,204,102,.45); }
+    .depthBanner .top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .depthBanner .resultText{
+      font-size:18px;
+      font-weight:950;
+      letter-spacing:.2px;
+    }
+    .depthBanner .guide{
+      margin-top:6px;
+      font-size:13px;
+      color: rgba(232,238,252,.95);
+      line-height:1.4;
+    }
+    .depthBanner .check{
+      margin-top:8px;
+      font-size:12px;
+      color: rgba(232,238,252,.85);
+    }
+
+    .sectionTitle{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      margin:12px 0 8px;
+    }
+    .sectionTitle strong{font-size:13px}
+    .pill{
+      padding:5px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      font-size:12px;
+      color:var(--muted);
+      background: rgba(0,0,0,.12);
+    }
+
+    .section{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      background: rgba(0,0,0,.12);
+    }
+    .section.activeDeep{
+      background: var(--hiDeep);
+      border-color: rgba(61,220,151,.45);
+      box-shadow: 0 0 0 3px rgba(61,220,151,.10);
+    }
+    .section.activeShallow{
+      background: var(--hiShallow);
+      border-color: rgba(255,204,102,.45);
+      box-shadow: 0 0 0 3px rgba(255,204,102,.10);
+    }
+
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      align-items:start;
+    }
+
+    .hint{
+      margin-top:8px;
+      font-size:12px;
+      color: var(--muted);
+      line-height:1.45;
+    }
+
+    .warnbox{
+      margin-top:10px;
+      border:1px solid rgba(255,204,102,.35);
+      background: rgba(255,204,102,.10);
+      color:#ffe7b3;
+      border-radius:12px;
+      padding:10px 12px;
+      font-size:12px;
+      line-height:1.5;
+      display:none;
+    }
+
+    table{
+      width:100%;
+      border-collapse: collapse;
+      overflow:hidden;
+      border-radius:12px;
+      border:1px solid var(--line);
+      margin-top:10px;
+    }
+    th, td{
+      padding:10px 10px;
+      border-bottom:1px solid var(--line);
+      font-size:13px;
+      text-align:left;
+      vertical-align:middle;
+    }
+    th{color:#dbe7ff;background: rgba(255,255,255,.04)}
+    tr:last-child td{border-bottom:none}
+    .softHL{ background: rgba(255,255,255,.06); }
+    .strongHL{ background: rgba(61,220,151,.22); }
+
+    .kpi{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:10px;
+      margin-top:10px;
+    }
+    .kpi > div{
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:10px 10px;
+      background: rgba(0,0,0,.14);
+    }
+    .kpi .t{font-size:11px;color:var(--muted);margin-bottom:6px}
+    .kpi .v{font-size:14px}
+
+    pre{
+      margin:0;
+      white-space:pre-wrap;
+      font-size:12px;
+      line-height:1.4;
+    }
+
+    @media (max-width: 1100px){
+      .wrap{grid-template-columns: 1fr}
+      .kpi{grid-template-columns: 1fr 1fr}
+      .inputRow{grid-template-columns: 1fr 84px 1fr}
+      .grid2{grid-template-columns: 1fr}
+      .nCalcGrid{grid-template-columns: 1fr}
+      .sym[data-tip]::after{ width: 320px; }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <h1>Van der Meer Armour Rock Size Platform</h1>
+  <p>요청 반영: <b>N 직접산정(Duration/Tm)</b>은 <b>N 입력 박스와 분리된 독립 패널</b>로 표시됩니다.</p>
+</header>
+
+<div class="wrap">
+  <!-- LEFT -->
+  <section class="card">
+    <h2>Step 1) Shallow / Deep 판정 입력</h2>
+    <div class="muted mono">판정식: IF(h &gt; 3·Hs_toe, "Deep water", "Shallow water")</div>
+
+    <div style="margin-top:10px; display:flex; flex-direction:column; gap:10px;">
+      <div class="inputRow">
+        <div class="desc">Water depth in front of the structure (m)</div>
+        <div class="symWrap"><div class="sym" data-tip="h: Water depth in front of the structure (toe).">h</div></div>
+        <div><input id="h" type="number" step="0.01" placeholder="입력값을 넣으세요"></div>
+      </div>
+
+      <div class="inputRow">
+        <div class="desc">The significant wave height in front of the structure (m)</div>
+        <div class="symWrap"><div class="sym" data-tip="Hs_toe: Significant wave height in front of the structure (toe).">Hs<sub>toe</sub></div></div>
+        <div><input id="HsToe" type="number" step="0.01" placeholder="입력값을 넣으세요"></div>
+      </div>
+    </div>
+
+    <div class="btnRow">
+      <button id="btnDepth" class="btnPrimary">Shallow, Deep Water Condition Calculation</button>
+      <span class="muted" id="depthState">아직 판정하지 않았습니다.</span>
+    </div>
+
+    <div id="depthBanner" class="depthBanner">
+      <div class="top">
+        <div class="resultText" id="depthBannerText">-</div>
+        <div class="muted mono" id="depthBannerCheck">-</div>
+      </div>
+      <div class="guide" id="depthBannerGuide">-</div>
+      <div class="check mono">판정식: IF(h &gt; 3*Hs_toe, Deep, Shallow)</div>
+    </div>
+
+    <div class="warnbox" id="warnDepth"></div>
+
+    <!-- Common inputs -->
+    <div class="sectionTitle">
+      <strong>공통 입력항목</strong>
+      <span class="pill">common</span>
+    </div>
+    <div class="section" id="commonSection">
+      <div class="grid2">
+        <div class="inputRow">
+          <div class="desc">Gravity (m/s²)</div>
+          <div class="symWrap"><div class="sym" data-tip="g: Gravitational acceleration.">g</div></div>
+          <div><input id="g" type="number" step="0.001" placeholder="입력값을 넣으세요"></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Output unit (W50)</div>
+          <div class="symWrap"><div class="sym" data-tip="Output unit for W50 display.">Unit</div></div>
+          <div>
+            <select id="outUnit">
+              <option value="t">t (ton)</option>
+              <option value="kg">kg</option>
+              <option value="kN">kN</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Rock density (t/m³)</div>
+          <div class="symWrap"><div class="sym" data-tip="ρr: Rock density (used in Δ and W50).">ρr</div></div>
+          <div><input id="rho_r" type="number" step="0.001" placeholder="입력값을 넣으세요"></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Water density (t/m³)</div>
+          <div class="symWrap"><div class="sym" data-tip="ρw: Water density (used in Δ).">ρw</div></div>
+          <div><input id="rho_w" type="number" step="0.001" placeholder="입력값을 넣으세요"></div>
+        </div>
+      </div>
+      <div class="hint">공통 입력값은 Deep/Shallow 계산에 동일 적용됩니다.</div>
+    </div>
+
+    <!-- Deep section -->
+    <div class="sectionTitle">
+      <strong>Deep Water 입력창</strong>
+      <span class="pill" id="pillDeep">inactive</span>
+    </div>
+    <div class="section" id="deepSection">
+      <div class="grid2">
+        <div class="inputRow">
+          <div class="desc">Angle (deg)</div>
+          <div class="symWrap"><div class="sym" data-tip="θ: Angle used in Hseq computation.">θ</div></div>
+          <div><input id="AC10" type="number" step="0.01" placeholder="입력값을 넣으세요"></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Directional coefficient</div>
+          <div class="symWrap"><div class="sym" data-tip="Cβ: Directional coefficient for Hseq.">Cβ</div></div>
+          <div><input id="AC11" type="number" step="0.01" placeholder="입력값을 넣으세요"></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Significant wave height, H1/3 of the incident waves at the toe of the structure (m)</div>
+          <div class="symWrap"><div class="sym" data-tip="H1/3: Significant wave height of incident waves at toe (input for Hseq, AC22).">H<sub>1/3</sub></div></div>
+          <div><input id="AC14" type="number" step="0.001" placeholder="입력값을 넣으세요"></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Significant wave height at the toe (m)</div>
+          <div class="symWrap"><div class="sym" data-tip="Hs: Significant wave height used in stability.">H<sub>s</sub></div></div>
+          <div><input id="AC13" type="number" step="0.001" placeholder="입력값을 넣으세요"></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Damage level</div>
+          <div class="symWrap"><div class="sym" data-tip="S: Damage level.">S</div></div>
+          <div><input id="AC17" type="number" step="0.01" placeholder="입력값을 넣으세요"></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Permeability factor</div>
+          <div class="symWrap"><div class="sym" data-tip="P: Notional permeability factor.">P</div></div>
+          <div><input id="AC18" type="number" step="0.01" placeholder="입력값을 넣으세요"></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Slope of the structure</div>
+          <div class="symWrap"><div class="sym" data-tip="cotα: Structure slope parameter.">cotα</div></div>
+          <div><input id="AC26" type="number" step="0.01" placeholder="입력값을 넣으세요"></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Coefficient for plunging waves (Table 1)</div>
+          <div class="symWrap"><div class="sym" data-tip="Cp: Coefficient for plunging branch.">C<sub>p</sub></div></div>
+          <div><input id="AC19" type="number" step="0.01" placeholder="입력값을 넣으세요"></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Coefficient for surging waves (Table 1)</div>
+          <div class="symWrap"><div class="sym" data-tip="Cs: Coefficient for surging branch.">C<sub>s</sub></div></div>
+          <div><input id="AC20" type="number" step="0.01" placeholder="입력값을 넣으세요"></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Average factor</div>
+          <div class="symWrap"><div class="sym" data-tip="AF: Average factor used in AC15 and AC21.">AF</div></div>
+          <div><input id="AF21" type="number" step="0.01" placeholder="입력값을 넣으세요"></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Numerator (for AC15 = A / AF)  ※ Deep N 직접산정에서 T1/3 소스로 사용</div>
+          <div class="symWrap"><div class="sym" data-tip="A: Numerator so AC15 = A / AF. Also used as T1/3 for Deep-N estimation.">A</div></div>
+          <div><input id="AC15_num" type="number" step="0.01" placeholder="입력값을 넣으세요"></div>
+        </div>
+      </div>
+
+      <!-- ✅ N 입력행 -->
+      <div class="fullRow">
+        <div class="inputRow">
+          <div class="desc">Number of incident waves at the toe</div>
+          <div class="symWrap"><div class="sym" data-tip="N: Number of waves at the toe. Manual or Direct Estimation.">N</div></div>
+          <div>
+            <input id="AC16" type="number" step="1" placeholder="입력값을 넣으세요">
+            <div style="margin-top:8px;">
+              <button class="btnTiny btnTinyGold" id="btnDeepN">직접산정</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ✅ 독립 패널 (N 박스 밖) -->
+        <div class="nCalcPanel" id="deepNPanel">
+          <div class="nCalcTitle">
+            <strong>N Direct Calculation (Deep)</strong>
+            <span class="pill">auto</span>
+          </div>
+
+          <div class="nCalcGrid">
+            <div class="nCalcCard">
+              <div class="nCalcCardHead">
+                <div class="t">Duration (hour)</div>
+                <div class="symWrap"><div class="sym" data-tip="Duration: wave condition duration (hour).">Dur</div></div>
+              </div>
+              <input id="deepDuration" type="number" step="0.1" placeholder="입력값을 넣으세요">
+            </div>
+
+            <div class="nCalcCard">
+              <div class="nCalcCardHead">
+                <div class="t">Tm (computed) = 0.84 × T1/3</div>
+                <div class="symWrap"><div class="sym" data-tip="Tm = 0.84*T1/3 (Deep: T1/3 source = A).">Tm</div></div>
+              </div>
+              <div class="ro">
+                <span class="val mono" id="deepTm">-</span>
+                <span class="unit">s</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="nCalcActions">
+            <button class="btnTiny btnTinyGreen" id="btnDeepNApply">N 계산하여 적용</button>
+            <div class="nCalcMsg mono" id="deepNMsg">N = round((Duration × 3600) / Tm)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hint" id="deepHint">판정 후 Deep water면 이 영역을 중심으로 입력하세요.</div>
+
+      <div class="sectionTitle" style="margin-top:12px;">
+        <strong>Auto-calculated (Deep)</strong>
+        <span class="pill">auto</span>
+      </div>
+      <div class="grid2">
+        <div class="inputRow">
+          <div class="desc">Equivalent wave height in front of the structure (computed)</div>
+          <div class="symWrap"><div class="sym" data-tip="Hseq: computed from H1/3, θ, Cβ.">H<sub>seq</sub></div></div>
+          <div><div class="ro"><span class="val mono" id="d_Hseq">-</span><span class="unit">m</span></div></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Relative mass density</div>
+          <div class="symWrap"><div class="sym" data-tip="Δ = ρr/ρw − 1">Δ</div></div>
+          <div><div class="ro"><span class="val mono" id="d_Delta">-</span><span class="unit">-</span></div></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Breaker parameter</div>
+          <div class="symWrap"><div class="sym" data-tip="ξm: breaker parameter (deep).">ξm</div></div>
+          <div><div class="ro"><span class="val mono" id="d_xim">-</span><span class="unit">-</span></div></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Critical breaker parameter</div>
+          <div class="symWrap"><div class="sym" data-tip="ξcr: critical breaker parameter (deep).">ξcr</div></div>
+          <div><div class="ro"><span class="val mono" id="d_xicr">-</span><span class="unit">-</span></div></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Breaking type</div>
+          <div class="symWrap"><div class="sym" data-tip="Plunging if ξcr > ξm else Surging.">Break</div></div>
+          <div><div class="ro"><span class="val mono" id="d_break">-</span><span class="unit">-</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shallow section -->
+    <div class="sectionTitle">
+      <strong>Shallow Water 입력창</strong>
+      <span class="pill" id="pillShallow">inactive</span>
+    </div>
+    <div class="section" id="shallowSection">
+      <div class="grid2">
+        <div class="inputRow">
+          <div class="desc">Significant wave height in front of the structure (m)</div>
+          <div class="symWrap"><div class="sym" data-tip="Hs: significant wave height used in shallow block.">H<sub>s</sub></div></div>
+          <div><input id="AC43" type="number" step="0.01" placeholder="입력값을 넣으세요"></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Wave period (T1/3) (s)</div>
+          <div class="symWrap"><div class="sym" data-tip="T1/3: used for Tm = 0.84*T1/3 and shallow computations.">T<sub>1/3</sub></div></div>
+          <div><input id="AC44" type="number" step="0.01" placeholder="입력값을 넣으세요"></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Damage level</div>
+          <div class="symWrap"><div class="sym" data-tip="S: damage level.">S</div></div>
+          <div><input id="AC46" type="number" step="0.01" placeholder="입력값을 넣으세요"></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Permeability factor</div>
+          <div class="symWrap"><div class="sym" data-tip="P: notional permeability factor.">P</div></div>
+          <div><input id="AC47" type="number" step="0.01" placeholder="입력값을 넣으세요"></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Slope of the structure</div>
+          <div class="symWrap"><div class="sym" data-tip="cotα: structure slope parameter.">cotα</div></div>
+          <div><input id="AC56" type="number" step="0.01" placeholder="입력값을 넣으세요"></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Coefficient for plunging waves (Table 1)</div>
+          <div class="symWrap"><div class="sym" data-tip="Cp: coefficient for plunging branch.">C<sub>p</sub></div></div>
+          <div><input id="AC48" type="number" step="0.01" placeholder="입력값을 넣으세요"></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Coefficient for surging waves (Table 1)</div>
+          <div class="symWrap"><div class="sym" data-tip="Cs: coefficient for surging branch.">C<sub>s</sub></div></div>
+          <div><input id="AC49" type="number" step="0.01" placeholder="입력값을 넣으세요"></div>
+        </div>
+      </div>
+
+      <!-- ✅ N 입력행 -->
+      <div class="fullRow">
+        <div class="inputRow">
+          <div class="desc">Number of incident waves at the toe</div>
+          <div class="symWrap"><div class="sym" data-tip="N: Number of waves at the toe. Manual or Direct Estimation.">N</div></div>
+          <div>
+            <input id="AC45" type="number" step="1" placeholder="입력값을 넣으세요">
+            <div style="margin-top:8px;">
+              <button class="btnTiny btnTinyGold" id="btnShallowN">직접산정</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ✅ 독립 패널 -->
+        <div class="nCalcPanel" id="shallowNPanel">
+          <div class="nCalcTitle">
+            <strong>N Direct Calculation (Shallow)</strong>
+            <span class="pill">auto</span>
+          </div>
+
+          <div class="nCalcGrid">
+            <div class="nCalcCard">
+              <div class="nCalcCardHead">
+                <div class="t">Duration (hour)</div>
+                <div class="symWrap"><div class="sym" data-tip="Duration: wave condition duration (hour).">Dur</div></div>
+              </div>
+              <input id="shallowDuration" type="number" step="0.1" placeholder="입력값을 넣으세요">
+            </div>
+
+            <div class="nCalcCard">
+              <div class="nCalcCardHead">
+                <div class="t">Tm (computed) = 0.84 × T1/3</div>
+                <div class="symWrap"><div class="sym" data-tip="Tm = 0.84*T1/3 (Shallow: T1/3 source = AC44).">Tm</div></div>
+              </div>
+              <div class="ro">
+                <span class="val mono" id="shallowTm">-</span>
+                <span class="unit">s</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="nCalcActions">
+            <button class="btnTiny btnTinyGreen" id="btnShallowNApply">N 계산하여 적용</button>
+            <div class="nCalcMsg mono" id="shallowNMsg">N = round((Duration × 3600) / Tm)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hint" id="shallowHint">판정 후 Shallow water면 이 영역을 중심으로 입력하세요.</div>
+
+      <div class="sectionTitle" style="margin-top:12px;">
+        <strong>Auto-calculated (Shallow)</strong>
+        <span class="pill">auto</span>
+      </div>
+
+      <div class="grid2">
+        <div class="inputRow">
+          <div class="desc">Significant wave height, H1/3 of the incident waves at the toe of the structure (computed)</div>
+          <div class="symWrap"><div class="sym" data-tip="Excel row 42 symbol: H2%">H<sub>2%</sub></div></div>
+          <div><div class="ro"><span class="val mono" id="s_AC42">-</span><span class="unit">m</span></div></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">The (spectral) mean energy wave period, equal to m-1/m0 (computed)</div>
+          <div class="symWrap"><div class="sym" data-tip="Excel row 51 symbol: Tm-1,0">T<sub>m-1,0</sub></div></div>
+          <div><div class="ro"><span class="val mono" id="s_AC51">-</span><span class="unit">s</span></div></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Relative mass density</div>
+          <div class="symWrap"><div class="sym" data-tip="Δ = ρr/ρw − 1">Δ</div></div>
+          <div><div class="ro"><span class="val mono" id="s_AC55">-</span><span class="unit">-</span></div></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Breaker parameter</div>
+          <div class="symWrap"><div class="sym" data-tip="ξm: breaker parameter (shallow).">ξm</div></div>
+          <div><div class="ro"><span class="val mono" id="s_AC59">-</span><span class="unit">-</span></div></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Critical breaker parameter</div>
+          <div class="symWrap"><div class="sym" data-tip="ξcr: critical breaker parameter (shallow).">ξcr</div></div>
+          <div><div class="ro"><span class="val mono" id="s_AC60">-</span><span class="unit">-</span></div></div>
+        </div>
+
+        <div class="inputRow">
+          <div class="desc">Breaking type</div>
+          <div class="symWrap"><div class="sym" data-tip="Plunging if ξcr > ξm else Surging.">Break</div></div>
+          <div><div class="ro"><span class="val mono" id="s_break">-</span><span class="unit">-</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btnRow" style="margin-top:14px;">
+      <button id="btnCalc">Calculation</button>
+      <span class="muted" id="calcState">입력 후 Calculation을 누르면 결과가 표시됩니다.</span>
+    </div>
+
+    <div class="warnbox" id="warnCalc"></div>
+  </section>
+
+  <!-- RIGHT -->
+  <section class="card">
+    <h2>결과</h2>
+
+    <div class="kpi">
+      <div><div class="t">Deep: ξm</div><div class="v mono" id="kpiDeepXi">-</div></div>
+      <div><div class="t">Deep: ξcr</div><div class="v mono" id="kpiDeepXicr">-</div></div>
+      <div><div class="t">Shallow: ξm</div><div class="v mono" id="kpiShallowXi">-</div></div>
+      <div><div class="t">Shallow: ξcr</div><div class="v mono" id="kpiShallowXicr">-</div></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:140px;">Depth</th>
+          <th style="width:130px;">Mode</th>
+          <th class="mono">Ns</th>
+          <th class="mono">D50 (m)</th>
+          <th class="mono">W50</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr id="rowDeepP">
+          <td><b>Deep</b></td><td><b>Plunging</b></td>
+          <td class="mono" id="deepNsP">-</td>
+          <td class="mono" id="deepD50P">-</td>
+          <td class="mono" id="deepW50P">-</td>
+        </tr>
+        <tr id="rowDeepS">
+          <td><b>Deep</b></td><td><b>Surging</b></td>
+          <td class="mono" id="deepNsS">-</td>
+          <td class="mono" id="deepD50S">-</td>
+          <td class="mono" id="deepW50S">-</td>
+        </tr>
+        <tr id="rowShallowP">
+          <td><b>Shallow</b></td><td><b>Plunging</b></td>
+          <td class="mono" id="shNsP">-</td>
+          <td class="mono" id="shD50P">-</td>
+          <td class="mono" id="shW50P">-</td>
+        </tr>
+        <tr id="rowShallowS">
+          <td><b>Shallow</b></td><td><b>Surging</b></td>
+          <td class="mono" id="shNsS">-</td>
+          <td class="mono" id="shD50S">-</td>
+          <td class="mono" id="shW50S">-</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card" style="margin-top:12px; padding:12px; background: rgba(0,0,0,.12);">
+      <div class="muted" style="margin-bottom:8px;">Calculation Trace</div>
+      <pre id="trace">-</pre>
+    </div>
+  </section>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  function ROUND(x, digits){
+    const p = Math.pow(10, digits);
+    return Math.round((x + Number.EPSILON) * p) / p;
+  }
+  function RADIANS(deg){ return deg * Math.PI / 180; }
+  function COS(x){ return Math.cos(x); }
+  function SQRT(x){ return Math.sqrt(x); }
+  function PI(){ return Math.PI; }
+  function fmt(x, n=4){ return Number.isFinite(x) ? x.toFixed(n) : "-"; }
+
+  function readNum(id){
+    const el = $(id);
+    if(!el) return NaN;
+    const v = el.value;
+    if(v === "" || v === null || v === undefined) return NaN;
+    const n = parseFloat(v);
+    return Number.isFinite(n) ? n : NaN;
+  }
+
+  function showWarn(elId, msgs){
+    const el = $(elId);
+    if(!msgs.length){
+      el.style.display = "none";
+      el.textContent = "";
+      return;
+    }
+    el.style.display = "block";
+    el.innerHTML = "<b>체크 필요</b><br/>" + msgs.map(m => "• " + m).join("<br/>");
+  }
+
+  let depthState = null;
+  let lastDeep = null;
+  let lastShallow = null;
+
+  function calcDepthCondition(h, HsToe){
+    const left = h;
+    const right = 3 * HsToe;
+    const depth = (left > right) ? "Deep water" : "Shallow water";
+    return {depth, left, right};
+  }
+
+  function applyDepthHighlight(){
+    const deepSec = $("deepSection");
+    const shSec = $("shallowSection");
+
+    deepSec.classList.remove("activeDeep");
+    shSec.classList.remove("activeShallow");
+
+    if(depthState === "Deep water"){
+      deepSec.classList.add("activeDeep");
+      $("pillDeep").textContent = "active";
+      $("pillShallow").textContent = "inactive";
+      $("deepHint").textContent = "✅ Deep water 조건입니다. Deep 입력을 진행하세요.";
+      $("shallowHint").textContent = "현재 조건은 Shallow water가 아닙니다(입력창은 유지).";
+    } else if(depthState === "Shallow water"){
+      shSec.classList.add("activeShallow");
+      $("pillDeep").textContent = "inactive";
+      $("pillShallow").textContent = "active";
+      $("shallowHint").textContent = "✅ Shallow water 조건입니다. Shallow 입력을 진행하세요.";
+      $("deepHint").textContent = "현재 조건은 Deep water가 아닙니다(입력창은 유지).";
+    } else {
+      $("pillDeep").textContent = "inactive";
+      $("pillShallow").textContent = "inactive";
+      $("deepHint").textContent = "판정 후 Deep water면 이 영역을 중심으로 입력하세요.";
+      $("shallowHint").textContent = "판정 후 Shallow water면 이 영역을 중심으로 입력하세요.";
+    }
+  }
+
+  function renderDepthBanner(depth, left, right){
+    const banner = $("depthBanner");
+    banner.classList.remove("deep","shallow","show");
+    banner.classList.add("show");
+
+    if(depth === "Deep water"){
+      banner.classList.add("deep");
+      $("depthBannerText").textContent = "✅ Deep water";
+      $("depthBannerGuide").textContent = 'Deep water로 판정되었습니다. "Deep Water 입력창"에 입력을 진행하세요.';
+    } else {
+      banner.classList.add("shallow");
+      $("depthBannerText").textContent = "✅ Shallow water";
+      $("depthBannerGuide").textContent = 'Shallow water로 판정되었습니다. "Shallow Water 입력창"에 입력을 진행하세요.';
+    }
+    $("depthBannerCheck").textContent = `Check:  ${left.toFixed(3)}  >  ${(right).toFixed(3)}  ?`;
+  }
+
+  function onDepthButton(){
+    const h = readNum("h");
+    const HsToe = readNum("HsToe");
+
+    const warns = [];
+    if(!(h > 0)) warns.push("h 값을 입력하세요(0보다 커야 함).");
+    if(!(HsToe > 0)) warns.push("Hs_toe 값을 입력하세요(0보다 커야 함).");
+    showWarn("warnDepth", warns);
+
+    if(warns.length){
+      depthState = null;
+      $("depthState").textContent = "입력값이 부족하여 판정이 중단되었습니다.";
+      $("depthBanner").classList.remove("show");
+      applyDepthHighlight();
+      return;
+    }
+
+    const res = calcDepthCondition(h, HsToe);
+    depthState = res.depth;
+
+    $("depthState").textContent = "판정 완료";
+    renderDepthBanner(depthState, res.left, res.right);
+    applyDepthHighlight();
+    $("calcState").textContent = "Depth 판정 완료. 입력을 마친 후 Calculation을 누르세요.";
+    updateAutoCalculated();
+  }
+
+  function calcTmFromT13(T13){
+    if(!Number.isFinite(T13) || T13 <= 0) return NaN;
+    return 0.84 * T13;
+  }
+
+  function updateDeepTmDisplay(){
+    const T13 = readNum("AC15_num"); // Deep: T1/3 source = A
+    const Tm = calcTmFromT13(T13);
+    $("deepTm").textContent = Number.isFinite(Tm) ? Tm.toFixed(3) : "-";
+    return Tm;
+  }
+
+  function updateShallowTmDisplay(){
+    const T13 = readNum("AC44"); // Shallow: T1/3 source
+    const Tm = calcTmFromT13(T13);
+    $("shallowTm").textContent = Number.isFinite(Tm) ? Tm.toFixed(3) : "-";
+    return Tm;
+  }
+
+  function togglePanel(panelId){
+    const p = $(panelId);
+    p.classList.toggle("show");
+  }
+
+  // ✅ formula: N = round((Duration*3600)/Tm)
+  function applyN(durationHour, Tm, targetInputId){
+    if(!(Number.isFinite(durationHour) && durationHour > 0)) return {ok:false, msg:"Duration(hour) 값을 입력하세요(0보다 커야 함)."};
+    if(!(Number.isFinite(Tm) && Tm > 0)) return {ok:false, msg:"Tm이 유효하지 않습니다. T1/3 입력을 확인하세요."};
+
+    const N = Math.round((durationHour * 3600) / Tm);
+    if(!(N > 0)) return {ok:false, msg:"계산된 N이 유효하지 않습니다."};
+
+    $(targetInputId).value = String(N);
+    $(targetInputId).dispatchEvent(new Event("input", {bubbles:true}));
+    return {ok:true, msg:`N = round((Duration×3600)/Tm) = ${N} 로 입력값에 반영되었습니다.`};
+  }
+
+  function calcDeepAuto(inp){
+    const Hseq = ROUND(
+      inp.AC14 * ( (1-inp.AC11) * Math.pow(COS(RADIANS(inp.AC10) - RADIANS(10)), 2) + inp.AC11 ),
+      3
+    );
+
+    const AC15 = inp.AC15_num / inp.AF21;
+    const AC21 = ROUND(AC15 * inp.AF21, 2);
+    const AC22 = (2*PI()*inp.AC14) / (inp.g * Math.pow(AC21,2));
+    const Delta = ROUND(inp.rho_r/inp.rho_w - 1, 2);
+    const xim = ROUND((1/inp.AC26) / SQRT(AC22), 2);
+    const xicr = ROUND(
+      Math.pow( (inp.AC19/inp.AC20) * Math.pow(inp.AC18,0.31) * SQRT(1/inp.AC26), 1/(inp.AC18+0.5) ),
+      2
+    );
+    const breaking = (xicr > xim) ? "Plunging waves" : "Surging waves";
+    return {Hseq, Delta, xim, xicr, breaking, _AC25:Delta, _AC29:xim, _AC30:xicr};
+  }
+
+  function calcDeepFinal(inp, auto){
+    const AC25 = auto._AC25;
+    const AC29 = auto._AC29;
+
+    const N33 = inp.AC19 * Math.pow(inp.AC18,0.18) * Math.pow(inp.AC17/SQRT(inp.AC16), 0.2) * Math.pow(AC29, -0.5);
+    const S33 = ROUND(inp.AC13 / (AC25 * N33), 3);
+    const Y33 = ROUND(Math.pow(S33,3) * inp.rho_r, 2);
+
+    const N34 = inp.AC20 * Math.pow(inp.AC18, -0.13) * Math.pow(inp.AC17/SQRT(inp.AC16), 0.2) * (SQRT(inp.AC26)) * Math.pow(AC29, inp.AC18);
+    const S34 = ROUND(inp.AC13 / (AC25 * N34), 3);
+    const Y34 = ROUND(Math.pow(S34,3) * inp.rho_r, 2);
+
+    return {
+      plunging: { Ns: N33, D50: S33, W50: Y33 },
+      surging:  { Ns: N34, D50: S34, W50: Y34 }
+    };
+  }
+
+  function calcShallowAuto(inp){
+    const H2pct = inp.AC43 * 1.4;
+    const Tm_1_0 = ROUND(inp.AC44 / 1.1, 2);
+    const Delta = ROUND(inp.rho_r/inp.rho_w - 1, 2);
+
+    const xim = ROUND( ( (1/inp.AC56) / SQRT( (2*PI()*inp.AC43) / (inp.g * Math.pow(Tm_1_0,2)) ) ), 2);
+    const xicr = ROUND(
+      Math.pow( (inp.AC48/inp.AC49) * Math.pow(inp.AC47,0.31) * SQRT(1/inp.AC56), 1/(inp.AC47+0.5) ),
+      2
+    );
+    const breaking = (xicr > xim) ? "Plunging waves" : "Surging waves";
+
+    return { H2pct, Tm_1_0, Delta, xim, xicr, breaking, _AC55:Delta, _AC59:xim, _AC60:xicr, _AC42:H2pct };
+  }
+
+  function calcShallowFinal(inp, auto){
+    const AC42 = auto._AC42;
+    const AC55 = auto._AC55;
+    const AC59 = auto._AC59;
+
+    const N63 = inp.AC48 * Math.pow(inp.AC47,0.18) * Math.pow(inp.AC46/SQRT(inp.AC45), 0.2) * Math.pow(AC59, -0.5);
+    const S63 = ROUND(AC42 / (AC55 * N63), 3);
+    const Y63 = ROUND(Math.pow(S63,3) * inp.rho_r, 2);
+
+    const N64 = inp.AC49 * Math.pow(inp.AC47,-0.13) * Math.pow(inp.AC46/SQRT(inp.AC45), 0.2) * SQRT(inp.AC56) * (inp.AC43/AC42) * Math.pow(AC59, inp.AC47);
+    const S64 = ROUND(AC42 / (AC55 * N64), 3);
+    const Y64 = ROUND(Math.pow(S64,3) * inp.rho_r, 2);
+
+    return {
+      plunging: { Ns: N63, D50: S63, W50: Y63 },
+      surging:  { Ns: N64, D50: S64, W50: Y64 }
+    };
+  }
+
+  function convertW(w_ton, outUnit, g){
+    if(!Number.isFinite(w_ton)) return "-";
+    if(outUnit === "t") return w_ton.toFixed(3) + " t";
+    if(outUnit === "kg") return (w_ton*1000).toFixed(2) + " kg";
+    if(outUnit === "kN") return (w_ton*g).toFixed(3) + " kN";
+    return w_ton.toFixed(3) + " t";
+  }
+
+  function getAllInputs(){
+    return {
+      g: readNum("g"),
+      rho_r: readNum("rho_r"),
+      rho_w: readNum("rho_w"),
+
+      AC10: readNum("AC10"),
+      AC11: readNum("AC11"),
+      AC14: readNum("AC14"),
+      AC13: readNum("AC13"),
+      AC16: readNum("AC16"),
+      AC17: readNum("AC17"),
+      AC18: readNum("AC18"),
+      AC19: readNum("AC19"),
+      AC20: readNum("AC20"),
+      AC26: readNum("AC26"),
+      AF21: readNum("AF21"),
+      AC15_num: readNum("AC15_num"),
+
+      AC43: readNum("AC43"),
+      AC44: readNum("AC44"),
+      AC45: readNum("AC45"),
+      AC46: readNum("AC46"),
+      AC47: readNum("AC47"),
+      AC48: readNum("AC48"),
+      AC49: readNum("AC49"),
+      AC56: readNum("AC56"),
+
+      outUnit: $("outUnit").value
+    };
+  }
+
+  function setVal(id, val, digits){
+    $(id).textContent = Number.isFinite(val) ? val.toFixed(digits) : "-";
+  }
+
+  function updateAutoCalculated(){
+    const inp = getAllInputs();
+
+    updateDeepTmDisplay();
+    updateShallowTmDisplay();
+
+    try{
+      const deepNeed = ["g","rho_r","rho_w","AC10","AC11","AC14","AC26","AC18","AC19","AC20","AF21","AC15_num"];
+      const hasDeep = deepNeed.every(k => Number.isFinite(inp[k]));
+      if(hasDeep){
+        const a = calcDeepAuto(inp);
+        lastDeep = a;
+
+        setVal("d_Hseq", a.Hseq, 3);
+        setVal("d_Delta", a.Delta, 2);
+        setVal("d_xim", a.xim, 2);
+        setVal("d_xicr", a.xicr, 2);
+        $("d_break").textContent = a.breaking;
+      } else {
+        lastDeep = null;
+        ["d_Hseq","d_Delta","d_xim","d_xicr"].forEach(id => $(id).textContent = "-");
+        $("d_break").textContent = "-";
+      }
+    } catch(e){
+      lastDeep = null;
+    }
+
+    try{
+      const shNeed = ["g","rho_r","rho_w","AC43","AC44","AC56","AC47","AC48","AC49"];
+      const hasSh = shNeed.every(k => Number.isFinite(inp[k]));
+      if(hasSh){
+        const a = calcShallowAuto(inp);
+        lastShallow = a;
+
+        setVal("s_AC42", a.H2pct, 3);
+        setVal("s_AC51", a.Tm_1_0, 2);
+        setVal("s_AC55", a.Delta, 2);
+        setVal("s_AC59", a.xim, 2);
+        setVal("s_AC60", a.xicr, 2);
+        $("s_break").textContent = a.breaking;
+      } else {
+        lastShallow = null;
+        ["s_AC42","s_AC51","s_AC55","s_AC59","s_AC60"].forEach(id => $(id).textContent = "-");
+        $("s_break").textContent = "-";
+      }
+    } catch(e){
+      lastShallow = null;
+    }
+
+    $("kpiDeepXi").textContent = lastDeep ? lastDeep.xim.toFixed(2) : "-";
+    $("kpiDeepXicr").textContent = lastDeep ? lastDeep.xicr.toFixed(2) : "-";
+    $("kpiShallowXi").textContent = lastShallow ? lastShallow.xim.toFixed(2) : "-";
+    $("kpiShallowXicr").textContent = lastShallow ? lastShallow.xicr.toFixed(2) : "-";
+  }
+
+  function clearHighlights(){
+    ["rowDeepP","rowDeepS","rowShallowP","rowShallowS"].forEach(id=>{
+      $(id).classList.remove("softHL","strongHL");
+    });
+  }
+
+  function applyResultHighlight(){
+    clearHighlights();
+    if(!depthState) return;
+
+    let breaking = "-";
+    if(depthState === "Deep water") breaking = lastDeep ? lastDeep.breaking : "-";
+    if(depthState === "Shallow water") breaking = lastShallow ? lastShallow.breaking : "-";
+    if(breaking !== "Plunging waves" && breaking !== "Surging waves") return;
+
+    if(depthState === "Deep water"){
+      $("rowDeepP").classList.add("softHL");
+      $("rowDeepS").classList.add("softHL");
+      if(breaking === "Plunging waves") $("rowDeepP").classList.add("strongHL");
+      if(breaking === "Surging waves") $("rowDeepS").classList.add("strongHL");
+    } else {
+      $("rowShallowP").classList.add("softHL");
+      $("rowShallowS").classList.add("softHL");
+      if(breaking === "Plunging waves") $("rowShallowP").classList.add("strongHL");
+      if(breaking === "Surging waves") $("rowShallowS").classList.add("strongHL");
+    }
+  }
+
+  function onCalculation(){
+    if(!depthState){
+      showWarn("warnCalc", ['먼저 "Shallow, Deep Water Condition Calculation" 버튼으로 판정을 완료하세요.']);
+      $("calcState").textContent = "판정이 없어 계산을 진행할 수 없습니다.";
+      return;
+    }
+    showWarn("warnCalc", []);
+    const inp = getAllInputs();
+    const outUnit = inp.outUnit;
+
+    const warns = [];
+    if(!(inp.g > 0)) warns.push("공통 입력값 g를 입력하세요(0보다 커야 함).");
+    if(!(inp.rho_r > 0)) warns.push("공통 입력값 ρr를 입력하세요(0보다 커야 함).");
+    if(!(inp.rho_w > 0)) warns.push("공통 입력값 ρw를 입력하세요(0보다 커야 함).");
+
+    if(warns.length){
+      showWarn("warnCalc", warns);
+      $("calcState").textContent = "입력값이 부족하여 계산이 중단되었습니다.";
+      return;
+    }
+
+    let deepFinal = null, shFinal = null;
+    if(lastDeep){
+      try { deepFinal = calcDeepFinal(inp, lastDeep); } catch(e){}
+    }
+    if(lastShallow){
+      try { shFinal = calcShallowFinal(inp, lastShallow); } catch(e){}
+    }
+
+    if(deepFinal){
+      $("deepNsP").textContent = fmt(deepFinal.plunging.Ns,4);
+      $("deepD50P").textContent = fmt(deepFinal.plunging.D50,3);
+      $("deepW50P").textContent = convertW(deepFinal.plunging.W50, outUnit, inp.g);
+
+      $("deepNsS").textContent = fmt(deepFinal.surging.Ns,4);
+      $("deepD50S").textContent = fmt(deepFinal.surging.D50,3);
+      $("deepW50S").textContent = convertW(deepFinal.surging.W50, outUnit, inp.g);
+    } else {
+      $("deepNsP").textContent = $("deepD50P").textContent = $("deepW50P").textContent = "-";
+      $("deepNsS").textContent = $("deepD50S").textContent = $("deepW50S").textContent = "-";
+    }
+
+    if(shFinal){
+      $("shNsP").textContent = fmt(shFinal.plunging.Ns,4);
+      $("shD50P").textContent = fmt(shFinal.plunging.D50,3);
+      $("shW50P").textContent = convertW(shFinal.plunging.W50, outUnit, inp.g);
+
+      $("shNsS").textContent = fmt(shFinal.surging.Ns,4);
+      $("shD50S").textContent = fmt(shFinal.surging.D50,3);
+      $("shW50S").textContent = convertW(shFinal.surging.W50, outUnit, inp.g);
+    } else {
+      $("shNsP").textContent = $("shD50P").textContent = $("shW50P").textContent = "-";
+      $("shNsS").textContent = $("shD50S").textContent = $("shW50S").textContent = "-";
+    }
+
+    applyResultHighlight();
+
+    $("trace").textContent = JSON.stringify({
+      depthState,
+      N_deep: readNum("AC16"),
+      N_shallow: readNum("AC45"),
+      note: "N direct estimation: N = round((Duration*3600)/Tm)"
+    }, null, 2);
+
+    $("calcState").textContent = "계산 완료";
+  }
+
+  function bindAutoUpdate(){
+    const ids = [
+      "g","rho_r","rho_w","outUnit",
+      "AC10","AC11","AC14","AC13","AC16","AC17","AC18","AC19","AC20","AC26","AF21","AC15_num",
+      "AC43","AC44","AC45","AC46","AC47","AC48","AC49","AC56",
+      "deepDuration","shallowDuration"
+    ];
+    ids.forEach(id=>{
+      const el = $(id);
+      if(!el) return;
+      el.addEventListener("input", ()=>{
+        updateAutoCalculated();
+        applyResultHighlight();
+      });
+      el.addEventListener("change", ()=>{
+        updateAutoCalculated();
+        applyResultHighlight();
+      });
+    });
+  }
+
+  // ✅ N panel toggles
+  $("btnDeepN").addEventListener("click", ()=>{
+    togglePanel("deepNPanel");
+    updateAutoCalculated();
+    if($("deepNPanel").classList.contains("show")) setTimeout(()=> $("deepDuration")?.focus(), 0);
+  });
+
+  $("btnShallowN").addEventListener("click", ()=>{
+    togglePanel("shallowNPanel");
+    updateAutoCalculated();
+    if($("shallowNPanel").classList.contains("show")) setTimeout(()=> $("shallowDuration")?.focus(), 0);
+  });
+
+  // ✅ apply N (Deep)
+  $("btnDeepNApply").addEventListener("click", ()=>{
+    const durationHr = readNum("deepDuration");
+    const Tm = updateDeepTmDisplay();
+    const res = applyN(durationHr, Tm, "AC16");
+    $("deepNMsg").textContent = res.msg;
+  });
+
+  // ✅ apply N (Shallow)
+  $("btnShallowNApply").addEventListener("click", ()=>{
+    const durationHr = readNum("shallowDuration");
+    const Tm = updateShallowTmDisplay();
+    const res = applyN(durationHr, Tm, "AC45");
+    $("shallowNMsg").textContent = res.msg;
+  });
+
+  $("btnDepth").addEventListener("click", ()=>{
+    onDepthButton();
+    applyResultHighlight();
+  });
+
+  $("btnCalc").addEventListener("click", onCalculation);
+
+  applyDepthHighlight();
+  bindAutoUpdate();
+  updateAutoCalculated();
+</script>
+</body>
+</html>
